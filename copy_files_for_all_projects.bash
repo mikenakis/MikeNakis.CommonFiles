@@ -24,7 +24,7 @@ function copy_common_files_for_project()
 copy_common_files_for_project ../AutoMixer
 copy_common_files_for_project ../Blaster
 copy_common_files_for_project ../Cato
-copy_common_files_for_project ../digital-garden-programming
+copy_common_files_for_project ../../../../digital-garden/tooling
 copy_common_files_for_project ../MikeNakis.AliasingProxy
 copy_common_files_for_project ../MikeNakis.Clio
 copy_common_files_for_project ../MikeNakis.Console

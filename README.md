@@ -6,6 +6,8 @@
 
 Note: this file is `MikeNakis.CommonFiles.README.md`. It is pointed by a symlink called `README.md`. For an explanation of why I am doing this, see [Of Visual Studio, GitHub, README files, and symlinks](Of-Visual-Studio,-GitHub,-README-files,-and-symlinks.md).
 
+This repository is not claude-first.
+
 This repository contains some files that are used by all (or almost all) of my projects. For example:
 
 - `.editorconfig`
