@@ -16,3 +16,6 @@
 
 # Local-build files (they contain secrets so they must never be committed.)
 /local-build*.bat
+
+# [Claude] The Google client of Plainmail, built into the app; it holds the client secret, so it must never be committed.
+/google-client.json
