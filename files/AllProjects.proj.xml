@@ -213,9 +213,10 @@
 
 	<!-- [Claude] A project that has an icon SVG named `<project name>-icon.svg` in its directory gets from it, using MikeNakis.SvgConvert, an application icon (ICO) if it is an executable, a package icon (PNG) if it is packed as a library, and both if it is packed as a .NET tool.
 	     [Claude] The icons are generated into the intermediate output directory, so they are never committed.
-	     [Claude] A project can choose the width of its package icon by setting PackageIconWidth before importing this file. -->
+	     [Claude] A project can choose the width of its package icon by setting PackageIconWidth before importing this file.
+	     [Claude] A project can take its icon SVG from elsewhere by setting IconSvgPath before importing this file. -->
 	<PropertyGroup>
-		<IconSvgPath>$(MSBuildProjectDirectory)\$(MSBuildProjectName)-icon.svg</IconSvgPath>
+		<IconSvgPath Condition="'$(IconSvgPath)' == ''">$(MSBuildProjectDirectory)\$(MSBuildProjectName)-icon.svg</IconSvgPath>
 		<GenerateApplicationIcon>False</GenerateApplicationIcon>
 		<GenerateApplicationIcon Condition="Exists('$(IconSvgPath)') AND ('$(OutputType)' == 'Exe' OR '$(OutputType)' == 'WinExe')">True</GenerateApplicationIcon>
 		<GeneratePackageIcon>False</GeneratePackageIcon>
