@@ -62,7 +62,7 @@ function copy_files()
 	declare -r common_files_directory=$1
 	declare -r target_directory=$2
 
-	while IFS=$'\r\n' read -u3 line; do
+	while IFS=$'\r\n' read -r -u3 line; do
 
 		if [[ $line == "" || $line == \#* ]]; then
 			continue

@@ -72,6 +72,11 @@ jobs:
       with:
         user: MikeNakis
 
+    # Check all bash scripts for bugs and pitfalls. ShellCheck comes preinstalled on GitHub's Ubuntu runners, and it
+    # exits with an error on any finding, which fails the build.
+    - name: ShellCheck
+      run: shellcheck --external-sources *.bash
+
     - name: Run the actual continuous integration script
       run: |
         bash continuous-integration.bash --project-name=${{ github.event.repository.name }} \

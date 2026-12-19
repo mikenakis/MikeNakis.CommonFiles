@@ -71,7 +71,7 @@ function assert_no_untracked_files()
 	declare -r untracked_files
 	if [ "$untracked_files" != "" ]; then
 		error "You have untracked files!"
-		info $untracked_files
+		info "$untracked_files"
 		info "Please add, stage, and commit first."
 		return 1
 	fi
@@ -107,9 +107,11 @@ function remove_if_exists()
 {
 	declare -r pattern=$1
 
+	declare i
+	# shellcheck disable=SC2086 # The pattern is unquoted on purpose, so that it gets expanded.
 	for i in $pattern; do
-		if [ -f "$i" ]; then 
-			rm "$i"; 
+		if [ -f "$i" ]; then
+			rm "$i"
 		fi
 	done
 }
@@ -148,7 +150,7 @@ function run_this_script_in_its_directory()
 	directory=$(dirname "$directory")
 	declare -r directory
 	if [[ "$directory" != "$PWD" ]]; then
-		(cd "$directory"; bash $(basename $0) "$@")
+		(cd "$directory" && bash "$(basename "$0")" "$@")
 		exit $?
 	fi
 }
@@ -158,10 +160,9 @@ function join
 	declare -r delimiter=$1
 	shift
 
-	declare result=""
 	declare delimiter_to_use=""
 	while [ $# -gt 0 ]; do
-		if [[ ! -z "$1" ]]; then
+		if [[ -n "$1" ]]; then
 			printf "%s%s" "$delimiter_to_use" "$1"
 			delimiter_to_use="$delimiter"
 		fi

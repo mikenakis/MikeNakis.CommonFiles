@@ -1,6 +1,7 @@
 #!/bin/bash
 
-if ! source $(dirname "$0")/definitions.bash > /dev/null; then exit 1; fi
+# shellcheck source=definitions.bash
+if ! source "$(dirname "$0")/definitions.bash" > /dev/null; then exit 1; fi
 
 function run()
 {
@@ -24,7 +25,7 @@ function run()
 		shift
 	done
 
-	if [ ! -f *.sln? ]; then
+	if ! compgen -G "*.sln?" > /dev/null; then
 		error "Current directory is not a solution directory."
 		exit 1
 	fi
@@ -83,4 +84,4 @@ function run()
 	git push --quiet origin HEAD
 }
 
-run $@
+run "$@"

@@ -1,8 +1,11 @@
 #!/bin/bash
 
-if ! source $(dirname "$0")/definitions.bash > /dev/null; then exit 1; fi
+# shellcheck source=definitions.bash
+if ! source "$(dirname "$0")/definitions.bash" > /dev/null; then exit 1; fi
 
-declare -r version_file_pathname=$(dirname "$0")/version.txt
+declare version_file_pathname
+version_file_pathname=$(dirname "$0")/version.txt
+declare -r version_file_pathname
 
 function run()
 {
@@ -27,4 +30,4 @@ function run()
 	join "-" "$prefix" "$branch" "$pre_release"
 }
 
-run $@
+run "$@"

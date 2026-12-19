@@ -1,8 +1,10 @@
 #!/bin/bash
 
-if ! source $(dirname "$0")/files/definitions.bash > /dev/null; then exit 1; fi
+# shellcheck source=files/definitions.bash
+if ! source "$(dirname "$0")/files/definitions.bash" > /dev/null; then exit 1; fi
 
-if ! source $(dirname "$0")/copy_files_common.bash > /dev/null; then exit 1; fi
+# shellcheck source=copy_files_common.bash
+if ! source "$(dirname "$0")/copy_files_common.bash" > /dev/null; then exit 1; fi
 
 declare my_directory
 my_directory=$(realpath --relative-to="$PWD" "$0")
@@ -34,7 +36,7 @@ function run()
 		exit 1
 	fi
 
-	copy_files $my_directory $target_directory
+	copy_files "$my_directory" "$target_directory"
 }
 
-run $@
+run "$@"

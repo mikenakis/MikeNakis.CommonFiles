@@ -1,5 +1,6 @@
 #!/bin/bash
 
+# shellcheck source=definitions.bash
 if ! source definitions.bash > /dev/null; then exit 1; fi
 
 function do_restore_tools()
@@ -60,7 +61,8 @@ function do_push()
 	declare -r project_name=$2
 	declare -r destination=$3
 
-	declare -r package_pathname=$project_name/bin/$configuration/*.nupkg
+	# The wildcard is meant for `dotnet nuget push`, not for bash, so it is quoted.
+	declare -r package_pathname="$project_name/bin/$configuration/*.nupkg"
 
 	info "Publish '$configuration' configuration to '$destination' (project '$project_name')"
 	if $dry_run; then return; fi
@@ -114,7 +116,7 @@ function run()
 	done
 
 	if [ -z "$project_name" ]; then
-		project_name=$(basename $PWD)
+		project_name=$(basename "$PWD")
 	fi
 
 	if [ -z "$github_packages_nuget_api_key" ]; then
@@ -122,7 +124,7 @@ function run()
 		exit 1
 	fi
 
-	if [ ! -f *.sln? ]; then
+	if ! compgen -G "*.sln?" > /dev/null; then
 		error "Current directory is not a solution directory."
 		exit 1
 	fi
@@ -309,8 +311,13 @@ function get_configurations
 	declare -r project_file=$1
 	declare -n configuration_set=$2
 
+	# [Claude] Get the value into a variable first, because `errexit` does not stop the script when a command
+	#    substitution inside a here-string fails.
+	declare configurations_value
+	configurations_value=$(get_xml_value "$project_file" "Configurations")
+	declare -r configurations_value
 	declare -a configuration_names
-	IFS=';' read -ra configuration_names <<< "$(get_xml_value "$project_file" "Configurations")"
+	IFS=';' read -ra configuration_names <<< "$configurations_value"
 
 	declare configuration_name
 	for configuration_name in "${configuration_names[@]}"; do
@@ -355,12 +362,10 @@ function get_publishing_destination
 	last_commit_message=$(git_get_last_commit_message)
 	declare -r last_commit_message
 	declare -r release_commit_message_prefix="Release of version "
-	if [[ $last_commit_message == $release_commit_message_prefix* ]]; then
+	if [[ $last_commit_message == "$release_commit_message_prefix"* ]]; then
 		declare -r version=${last_commit_message#"$release_commit_message_prefix"}
-		declare -i major
-		declare -i minor
 		declare -i patch
-		IFS=. read -r major minor patch <<< "$version"
+		IFS=. read -r _ _ patch <<< "$version"
 		if [[ $patch == 0 ]]; then
 			printf "nuget-org"
 		else
@@ -371,4 +376,4 @@ function get_publishing_destination
 	fi
 }
 
-run $@
+run "$@"

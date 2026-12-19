@@ -16,8 +16,8 @@ declare -r my_directory
 function copy_common_files_for_project()
 {
 	declare -r project_directory=$1
-	echo === $project_directory ================================================
-	bash $my_directory/$project_directory/get_common_files.bash
+	echo "=== $project_directory ================================================"
+	bash "$my_directory/$project_directory/get_common_files.bash"
 	echo 
 }
 
