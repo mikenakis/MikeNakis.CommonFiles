@@ -189,8 +189,11 @@ dotnet_diagnostic.IDE0027.severity = warning
 csharp_style_expression_bodied_accessors = when_on_single_line
 
 # IDE0028: "Use collection initializers"
+# PEARL: Undocumented behavior:
+#    If the severity of this rule is set to 'silent', invocations of `collection.Add()` will be faded to indicate that
+#    they could be replaced with an initializer. You have to set the severity to 'none' on order to avoid the fading.
 dotnet_diagnostic.IDE0028.severity = silent
-dotnet_style_collection_initializer = true
+dotnet_style_collection_initializer = false
 
 # IDE0029: "Null check can be simplified (ternary conditional check)"
 # See also IDE0030: "Null check can be simplified (nullable ternary conditional check)"

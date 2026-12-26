@@ -223,8 +223,10 @@
 		<GeneratePackageIcon Condition="Exists('$(IconSvgPath)') AND (('$(OutputType)' != 'Exe' AND '$(OutputType)' != 'WinExe') OR '$(PackAsTool)' == 'True')">True</GeneratePackageIcon>
 	</PropertyGroup>
 
+	<!-- [Claude] The application icon is named after the SVG, not after the project, because WPF compiles a temporary copy
+	     [Claude] of the project, whose project name differs, and that copy needs the same icon path. -->
 	<PropertyGroup Condition="'$(GenerateApplicationIcon)' == 'True'">
-		<ApplicationIcon>$(BaseIntermediateOutputPath)$(MSBuildProjectName).ico</ApplicationIcon>
+		<ApplicationIcon>$(BaseIntermediateOutputPath)$([System.IO.Path]::GetFileNameWithoutExtension('$(IconSvgPath)')).ico</ApplicationIcon>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(GeneratePackageIcon)' == 'True'">
